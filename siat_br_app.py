@@ -195,7 +195,7 @@ with tab_cidadao:
         st.markdown("#### 📞 Teleatendimento & Chamada Direta")
         
         if p_data["target_abandono"] == 2:
-            st.error("🚨 **ALERTA AUTOMÁTICO DISPARADO!**\nIdentificamos alto risco no seu histórico. A equipe de telefarmácia do SUS recebeu um chamado prioritário para entrar em contato em até 15 minutos.")
+            st.error("🚨 **[DEMONSTRAÇÃO] Alerta de alto risco.**\nNeste protótipo nenhuma equipe é acionada. Na vida real: em urgência ligue **192 (SAMU)**; procure a sua unidade de saúde ou o farmacêutico que acompanha o seu tratamento.")
         
         if st.button("📲 Solicitar Teleatendimento Agora"):
             st.success("✅ **Solicitação Confirmada!** Um farmacêutico clínico iniciará a chamada de suporte em breve.")
@@ -420,7 +420,7 @@ with tab_cidadao:
             faq_answer = ("Olhos/pele amarelados", "Atenção! Olhos ou pele amarelados (Icterícia) podem indicar sobrecarga no fígado. Pare temporariamente o remédio e procure a Unidade de Saúde ou solicite nosso Teleatendimento agora!")
     with faq_col3:
         if st.button("❓ Formigamento nos pés e nas mãos?"):
-            faq_answer = ("Formigamento nos pés e mãos", "O formigamento nas extremidades pode ocorrer no tratamento da Tuberculose ou Hanseníase. Geralmente é resolvido com a suplementação de Vitamina B6 (Piridoxina) prescrita pelo farmacêutico ou médico.")
+            faq_answer = ("Formigamento nos pés e mãos", "O formigamento nas extremidades pode ocorrer no tratamento da Tuberculose ou Hanseníase. Não tome nada por conta própria: conte ao médico ou ao farmacêutico que acompanha o seu tratamento, que vai avaliar a causa e a conduta.")
 
     if faq_answer:
         st.session_state.chat_messages.append({"role": "user", "content": faq_answer[0]})
