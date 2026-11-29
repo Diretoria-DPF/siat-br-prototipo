@@ -198,7 +198,7 @@ with tab_cidadao:
             st.error("🚨 **[DEMONSTRAÇÃO] Alerta de alto risco.**\nNeste protótipo nenhuma equipe é acionada. Na vida real: em urgência ligue **192 (SAMU)**; procure a sua unidade de saúde ou o farmacêutico que acompanha o seu tratamento.")
         
         if st.button("📲 Solicitar Teleatendimento Agora"):
-            st.success("✅ **Solicitação Confirmada!** Um farmacêutico clínico iniciará a chamada de suporte em breve.")
+            st.success("✅ **A chamada será iniciada.**\n\n_Demonstração: neste protótipo nenhuma ligação é feita. Em urgência, ligue 192 (SAMU)._")
 
     with col_info:
         st.markdown("#### 🟢 Farol da Saúde (Status do Tratamento)")
@@ -240,11 +240,11 @@ with tab_cidadao:
         if "✅" in status_dose:
             st.success("🎉 **Excelente! Dose registrada com sucesso.** Seu exército imunológico recebeu a medicação e a taxa de recuperação avançou +1 dia. Você ganhou **+20 Pontos PBC-Saúde**!")
         elif "⏰" in status_dose:
-            st.warning("⚠️ **Instrução de Segurança:** Como ainda estamos no mesmo dia, **tome a dose esquecida imediatamente** com um copo de água! Não é necessário alterar a dose de amanhã.")
+            st.warning("ℹ️ **Para saber:** esquecer uma dose acontece. Em muitos tratamentos, a orientação para uma dose esquecida no mesmo dia é diferente da de uma dose de ontem, e ela varia de remédio para remédio. Confira na bula ou pergunte ao farmacêutico que acompanha o seu tratamento qual é a orientação para o seu caso.")
         elif "🚫" in status_dose:
-            st.error("🚨 **Atenção (Não dobre a dose!):** Como o dia anterior já passou, **NÃO tome duas doses hoje de uma vez só**. Retome o uso normal de 1 dose no horário de hoje e configure um alarme no celular.")
+            st.error("ℹ️ **Para saber:** em geral, as bulas não recomendam compensar uma dose perdida tomando duas de uma vez, mas a conduta depende do remédio. Pergunte ao farmacêutico ou ao médico que acompanha o seu tratamento. Alarmes no celular costumam ajudar a lembrar do horário.")
         elif "🤢" in status_dose:
-            st.error("📩 **Notificação enviada à Telefarmácia!** Registramos que você interrompeu a dose por efeito adverso. Um farmacêutico revisará suas reações na aba de sintomas abaixo para ajudar você.")
+            st.error("ℹ️ **[DEMONSTRAÇÃO] Registro feito só neste protótipo; ninguém é notificado.** Efeitos colaterais são um motivo comum para interromper o tratamento. Conte ao médico ou ao farmacêutico que acompanha você: existem abordagens para lidar com muitos deles. Você também pode descrever o que sentiu na aba de sintomas abaixo.")
 
     # --------------------------------------------------------------------------
     # MÓDULO 2: ALFABETIZAÇÃO FISIOLÓGICA & JOGO INTERATIVO DA BATALHA (NÍVEL 6)
@@ -414,13 +414,13 @@ with tab_cidadao:
     faq_answer = None
     with faq_col1:
         if st.button("❓ Urina vermelha/alaranjada é perigoso?"):
-            faq_answer = ("Urina vermelha/alaranjada", "Não se assuste! A cor avermelhada ou alaranjada na urina, suor ou lágrimas é provocada pela medicação da Tuberculose (Rifampicina). É um efeito colateral totalmente normal e inofensivo. Não interrompa a dose!")
+            faq_answer = ("Urina vermelha/alaranjada", "A cor avermelhada ou alaranjada na urina, no suor ou nas lágrimas é um efeito conhecido da rifampicina, usada no tratamento da tuberculose, e costuma ser descrita como esperada. Se tiver dúvida, comente com quem acompanha o seu tratamento.")
     with faq_col2:
         if st.button("❓ Sentindo olhos ou pele amarelados?"):
-            faq_answer = ("Olhos/pele amarelados", "Atenção! Olhos ou pele amarelados (Icterícia) podem indicar sobrecarga no fígado. Pare temporariamente o remédio e procure a Unidade de Saúde ou solicite nosso Teleatendimento agora!")
+            faq_answer = ("Olhos/pele amarelados", "Olhos ou pele amarelados (icterícia) podem ter relação com o fígado, e alguns remédios para tuberculose podem afetar o fígado. É um sinal que costuma ser avaliado pela equipe de saúde, que decide a conduta. Procure a sua unidade de saúde ou o profissional que acompanha o seu tratamento; em urgência, ligue 192.")
     with faq_col3:
         if st.button("❓ Formigamento nos pés e nas mãos?"):
-            faq_answer = ("Formigamento nos pés e mãos", "O formigamento nas extremidades pode ocorrer no tratamento da Tuberculose ou Hanseníase. Não tome nada por conta própria: conte ao médico ou ao farmacêutico que acompanha o seu tratamento, que vai avaliar a causa e a conduta.")
+            faq_answer = ("Formigamento nos pés e mãos", "O formigamento nas extremidades é descrito em tratamentos de tuberculose e hanseníase. Existem abordagens que a equipe de saúde pode avaliar; conte ao médico ou ao farmacêutico que acompanha o seu tratamento.")
 
     if faq_answer:
         st.session_state.chat_messages.append({"role": "user", "content": faq_answer[0]})
@@ -439,19 +439,19 @@ with tab_cidadao:
 
         u_low = user_input.lower()
         if "amarel" in u_low or "olho" in u_low or "figado" in u_low:
-            bot_reply = "🚨 **Alerta de Segurança:** Olhos ou pele amarelados (icterícia) exigem avaliação médica/farmacêutica para checar a função do fígado. Solagende um teleatendimento pelo botão ao lado para orientarmos você com segurança!"
+            bot_reply = "ℹ️ **Para saber:** olhos ou pele amarelados (icterícia) podem ter relação com o fígado e costumam ser avaliados pela equipe de saúde. Procure a sua unidade de saúde ou o profissional que acompanha o seu tratamento; em urgência, ligue 192."
         elif "vermelh" in u_low or "laranja" in u_low or "urina" in u_low:
-            bot_reply = "A urina ou suor avermelhado/alaranjado é um efeito inofensivo esperado da medicação Rifampicina. Pode continuar tomando normalmente!"
+            bot_reply = "A urina ou o suor avermelhado/alaranjado é um efeito conhecido da rifampicina e costuma ser descrito como esperado. Se tiver dúvida, comente com quem acompanha o seu tratamento."
         elif "formig" in u_low or "dormid" in u_low or "pe" in u_low or "mao" in u_low:
-            bot_reply = "Formigamento nas mãos ou pés pode indicar sensibilidade nervosa temporária. Informaremos ao farmacêutico clínico para avaliar a adição de Piridoxina (Vitamina B6) ao seu acompanhamento."
+            bot_reply = "Formigamento nas mãos ou nos pés pode ter várias causas, e alguns remédios de tratamentos longos estão entre elas. Existem abordagens que a equipe de saúde pode avaliar; conte ao médico ou ao farmacêutico que acompanha você."
         elif "pele" in u_low or "mancha" in u_low or "coceira" in u_low or "escur" in u_low:
-            bot_reply = "Manchas na pele ou coceira podem ocorrer em tratamentos como Hanseníase (Clofazimina) ou Doença de Chagas (Benznidazol). Mantenha a pele hidratada e relate a intensidade na aba de reações adversas acima."
+            bot_reply = "Manchas na pele ou coceira são descritas em alguns tratamentos, como os de hanseníase (clofazimina) e doença de Chagas (benznidazol). Vale contar à equipe que acompanha você e registrar a intensidade na aba de reações adversas acima."
         elif "injec" in u_low or "dor" in u_low or "dor no corpo" in u_low:
-            bot_reply = "No tratamento da Leishmaniose (Glucantime), dor local ou desconforto muscular pode surgir. Compressas mornas no local da aplicação ajudam a aliviar o desconforto."
+            bot_reply = "No tratamento da leishmaniose (Glucantime), dor no local da aplicação ou desconforto muscular são efeitos descritos. Existem formas de aliviar o desconforto; pergunte à equipe que faz a aplicação qual é a indicada para você."
         elif "esquec" in u_low or "atras" in u_low or "horario" in u_low:
-            bot_reply = "Se você esqueceu a dose hoje, tome assim que lembrar! Se o dia já passou, tome apenas a dose do dia atual. Nunca tome duas doses juntas para compensar."
+            bot_reply = "Esquecer uma dose acontece. A orientação para uma dose esquecida muda de remédio para remédio; em geral, as bulas não recomendam tomar duas doses juntas para compensar. Confira a bula ou pergunte ao farmacêutico que acompanha o seu tratamento."
         elif "beber" in u_low or "alcool" in u_low or "cerveja" in u_low:
-            bot_reply = "Evite bebidas alcoólicas durante todo o tratamento! O álcool sobrecarrega o fígado e reduz a eficácia dos medicamentos no combate às bactérias."
+            bot_reply = "O álcool também é processado pelo fígado, e as bulas de vários remédios trazem cuidados sobre beber durante o tratamento. Pergunte ao médico ou ao farmacêutico o que vale para o seu caso."
         else:
             bot_reply = f"Compreendi sua dúvida sobre '{user_input}'. O mais importante para a sua cura é manter a tomada diária da medicação. Caso este sintoma esteja te incomodando, utilize a aba de registro de reações adversas acima para que nossa farmacovigilância te ajude!"
 
