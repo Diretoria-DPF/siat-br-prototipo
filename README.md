@@ -58,3 +58,11 @@ Criado por **Daniel Pires Francisco**, Presidente da LAIFT e graduando em Farmá
 - Portfólio, currículo e serviços: https://dpflabs.com
 - Plataforma LAIFT: https://laift.com.br
 - Lattes: http://lattes.cnpq.br/5041510175000740
+
+## Regras da vitrine pública (29/11/2026)
+- O protótipo **não aciona ninguém**. O botão de teleatendimento responde "A chamada será iniciada", sempre com o aviso de
+  demonstração e o 192 para urgência.
+- Os textos ao cidadão são **só informativos**: falam de abordagens e indicam a equipe que acompanha o tratamento. Nunca
+  mandam tomar, parar ou compensar dose.
+- Ponto de retorno da versão anterior: ramo `backup/antes-29-11`. Continuidade entre os projetos:
+  `Diretoria-DPF/dpf-labs` → `docs/central/CENTRAL.md`.
